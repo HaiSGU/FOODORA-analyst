@@ -5,27 +5,30 @@
     --bg-primary: #ffffff;
     --bg-secondary: #f8fafc;
     --bg-tertiary: #f1f5f9;
-    
+
     --text-primary: #0f172a;
     --text-secondary: #334155;
     --text-muted: #64748b;
-    
+
     /* Vibrant Accents */
-    --accent-1: #2563eb; /* Primary Blue */
-    --accent-2: #38bdf8; /* Light Blue */
-    --accent-3: #10b981; /* Green */
+    --accent-1: #2563eb;
+    /* Primary Blue */
+    --accent-2: #38bdf8;
+    /* Light Blue */
+    --accent-3: #10b981;
+    /* Green */
     --accent-gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-    
+
     /* Glassmorphism Tokens for Light Mode */
     --glass-bg: rgba(255, 255, 255, 0.45);
     --glass-border: rgba(255, 255, 255, 0.6);
     --glass-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.08);
     --glass-blur: blur(20px);
-    
+
     /* Typography */
     --font-sans: 'Inter', sans-serif;
     --font-heading: 'Outfit', sans-serif;
-    
+
     /* Transitions */
     --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -93,12 +96,22 @@ body {
 }
 
 @keyframes float {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(5%, 10%) scale(1.1); }
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(5%, 10%) scale(1.1);
+    }
 }
 
 /* Typography */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: var(--font-heading);
     font-weight: 700;
     line-height: 1.2;
@@ -133,7 +146,7 @@ a:hover {
 /* Utility Classes */
 .container {
     width: 100%;
-    max-width: 1280px;
+    max-width: 1512px;
     margin: 0 auto;
     padding: 0 1.5rem;
 }
@@ -148,9 +161,17 @@ a:hover {
 }
 
 @keyframes gradient-shift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 
@@ -242,26 +263,26 @@ a:hover {
 }
 
 /* Shimmer shine sweep effect */
-.glass-card::before, .project-card::before {
+.glass-card::before,
+.project-card::before {
     content: '';
     position: absolute;
     top: 0;
     left: -150%;
     width: 60%;
     height: 100%;
-    background: linear-gradient(
-        to right,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.3) 50%,
-        rgba(255, 255, 255, 0) 100%
-    );
+    background: linear-gradient(to right,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.3) 50%,
+            rgba(255, 255, 255, 0) 100%);
     transform: skewX(-25deg);
     transition: 0.8s ease-in-out;
     z-index: 10;
     pointer-events: none;
 }
 
-.glass-card:hover::before, .project-card:hover::before {
+.glass-card:hover::before,
+.project-card:hover::before {
     left: 150%;
 }
 
@@ -446,6 +467,7 @@ a:hover {
         opacity: 0;
         transform: translateY(24px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -456,7 +478,7 @@ a:hover {
 /* Project Grid */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 2rem;
 }
 
@@ -692,14 +714,16 @@ footer {
 .w-back {
     height: 48%;
     opacity: 0.55;
-    fill: #c7d2fe; /* Indigo 200 */
+    fill: #c7d2fe;
+    /* Indigo 200 */
     animation: wave-drift 22s ease-in-out infinite alternate;
 }
 
 .w-mid {
     height: 36%;
     opacity: 0.65;
-    fill: #bae6fd; /* Sky 200 */
+    fill: #bae6fd;
+    /* Sky 200 */
     animation: wave-drift-reverse 18s ease-in-out infinite alternate;
 }
 
@@ -711,13 +735,23 @@ footer {
 }
 
 @keyframes wave-drift {
-    0% { transform: scaleY(0.95) translateY(2px) translateX(0); }
-    100% { transform: scaleY(1.05) translateY(-2px) translateX(8px); }
+    0% {
+        transform: scaleY(0.95) translateY(2px) translateX(0);
+    }
+
+    100% {
+        transform: scaleY(1.05) translateY(-2px) translateX(8px);
+    }
 }
 
 @keyframes wave-drift-reverse {
-    0% { transform: scaleY(1.05) translateY(-2px) translateX(0); }
-    100% { transform: scaleY(0.95) translateY(2px) translateX(-8px); }
+    0% {
+        transform: scaleY(1.05) translateY(-2px) translateX(0);
+    }
+
+    100% {
+        transform: scaleY(0.95) translateY(2px) translateX(-8px);
+    }
 }
 
 /* Dynamic Title Gradient Shift for Light Theme */
@@ -731,9 +765,17 @@ footer {
 }
 
 @keyframes light-gradient-shift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 /* Light theme overrides */
@@ -786,9 +828,21 @@ footer {
     display: inline-block;
     animation: badge-check-pulse 2s infinite ease-in-out;
 }
+
 @keyframes badge-check-pulse {
-    0%, 100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 0px rgba(16, 185, 129, 0)); }
-    50% { transform: scale(1.18); opacity: 0.85; filter: drop-shadow(0 0 3px rgba(16, 185, 129, 0.5)); }
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        filter: drop-shadow(0 0 0px rgba(16, 185, 129, 0));
+    }
+
+    50% {
+        transform: scale(1.18);
+        opacity: 0.85;
+        filter: drop-shadow(0 0 3px rgba(16, 185, 129, 0.5));
+    }
 }
 
 /* Sleek Blue Glassmorphism Border for the Stats Card */
@@ -806,6 +860,7 @@ footer {
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s, border-color 0.2s, box-shadow 0.2s !important;
     font-weight: 600 !important;
 }
+
 .hero-stats-card .tag:hover {
     transform: translateY(-2px) scale(1.04) !important;
     background: rgba(37, 99, 235, 0.08) !important;
@@ -813,11 +868,13 @@ footer {
     color: var(--accent-1) !important;
     box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08) !important;
 }
+
 .hero-stats-card .tag i {
     color: var(--accent-1) !important;
     margin-right: 6px;
     transition: transform 0.2s ease !important;
 }
+
 .hero-stats-card .tag:hover i {
     transform: scale(1.15) rotate(5deg) !important;
 }
@@ -836,12 +893,12 @@ footer {
     box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.15) !important;
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease !important;
 }
+
 .list-item-visual i {
     color: white !important;
 }
+
 .list-item:hover .list-item-visual {
     transform: scale(1.1) rotate(-5deg) !important;
     box-shadow: 0 15px 30px -8px rgba(37, 99, 235, 0.25) !important;
 }
-
-

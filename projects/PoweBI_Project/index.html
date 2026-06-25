@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Professional Survey Breakdown | Nguyễn Nhật Hải</title>
+    <meta name="description" content="Power BI dashboard analyzing global survey data from 630 data professionals. Features cleaning in Power Query, salary analysis, programming language preferences, and work satisfaction gauges.">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ── Layout ───────────────────────────────────────────── */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 28px;
+            margin-top: 28px;
+        }
+        @media (max-width: 992px) {
+            .showcase-grid { grid-template-columns: 1fr; }
+        }
+        .sidebar {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+        }
+
+        /* ── Tech badges ──────────────────────────────────────── */
+        .tech-badge-container { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+        .tech-badge {
+            padding: 5px 11px;
+            background: rgba(243, 163, 0, 0.09);
+            border: 1px solid rgba(243, 163, 0, 0.22);
+            color: #b45309;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.82rem;
+        }
+
+        /* ── Download card ────────────────────────────────────── */
+        .download-card {
+            background: var(--accent-soft);
+            border-left: 4px solid var(--accent);
+            padding: 18px;
+            border-radius: 10px;
+        }
+        .asset-item {
+            padding: 10px 12px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .asset-item:last-child { margin-bottom: 0; }
+        .asset-item-name { font-size: 0.82rem; font-weight: 700; margin-bottom: 7px; color: #2d3748; }
+
+        /* ── Sheet / tab tags ─────────────────────────────────── */
+        .sheet-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 13px; margin-top: 10px; }
+        .tab-tag {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 10px; background: white; border: 1px solid #cbd5e1;
+            border-radius: 4px; font-weight: 700; font-size: 0.8rem; color: #475569;
+            margin-right: 7px; margin-bottom: 7px;
+        }
+
+        /* ── Dashboard preview image ──────────────────────────── */
+        .dashboard-preview {
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 22px 0;
+            box-shadow: 0 6px 24px rgba(243, 163, 0, 0.18);
+            border: 1px solid rgba(243, 163, 0, 0.2);
+            position: relative;
+        }
+        .preview-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: linear-gradient(90deg, #f3a300 0%, #d97706 100%);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .preview-topbar i { margin-right: 6px; }
+        .preview-topbar a {
+            color: rgba(255,255,255,0.88);
+            text-decoration: none;
+            display: flex; align-items: center; gap: 6px;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+        .preview-topbar a:hover { color: white; }
+        .preview-img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* ── KPI row ──────────────────────────────────────────── */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 20px 0;
+        }
+        .kpi-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            border-top: 3px solid #f3a300;
+        }
+        .kpi-card .kpi-label { font-size: 0.78rem; color: #718096; font-weight: 600; margin-bottom: 6px; }
+        .kpi-card .kpi-value { font-size: 1.5rem; font-weight: 800; color: #1a202c; }
+        .kpi-card .kpi-sub { font-size: 0.75rem; color: #a0aec0; margin-top: 4px; }
+
+        /* ── Highlight box ────────────────────────────────────── */
+        .highlight-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1px solid #fcd34d;
+            border-left: 4px solid #f3a300;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+        .highlight-box strong { color: #92400e; }
+    </style>
+</head>
+<body class="theme-powerbi">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../../index.html" class="nav-logo"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+            <div class="nav-links">
+                <a href="../../index.html">Home</a>
+                <a href="#overview" class="active">Power BI Showcase</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <header class="page-header" style="background: linear-gradient(135deg, #f3a300 0%, #d97706 100%);">
+            <h1 style="font-size: clamp(1.8rem, 4vw, 2.8rem);">
+                <i class="fas fa-chart-column"></i> Power BI — Data Professional Survey Breakdown
+            </h1>
+            <p class="subtitle">Interactive industry survey dashboard built with Microsoft Power BI</p>
+        </header>
+
+        <div class="showcase-grid">
+            <!-- ── Sidebar ── -->
+            <aside class="sidebar">
+                <div class="glass-card" style="padding: 18px; margin-bottom: 18px;">
+                    <h3 style="margin-bottom: 12px; font-size: 1.1rem;"><i class="fas fa-gear"></i> Tools & Skills</h3>
+                    <div class="tech-badge-container">
+                        <span class="tech-badge">Power BI Desktop</span>
+                        <span class="tech-badge">Power Query (ETL)</span>
+                        <span class="tech-badge">Data Cleansing</span>
+                        <span class="tech-badge">Treemap</span>
+                        <span class="tech-badge">Gauge Chart</span>
+                        <span class="tech-badge">Donut Chart</span>
+                        <span class="tech-badge">KPI Cards</span>
+                        <span class="tech-badge">Salary Formatting</span>
+                    </div>
+                </div>
+
+                <!-- Downloads -->
+                <div class="glass-card" style="padding: 18px;">
+                    <div class="download-card">
+                        <h4 style="margin-bottom: 10px; color: #1a202c;"><i class="fas fa-download"></i> Project Assets</h4>
+                        <p style="font-size: 0.82rem; color: #4a5568; margin-bottom: 14px;">
+                            Download the original Power BI report file and the source Excel dataset to explore locally.
+                        </p>
+
+                        <div class="asset-item">
+                            <div class="asset-item-name"><i class="fas fa-chart-pie" style="color: #f3a300;"></i> Power BI Report (.pbix) — ~97 KB</div>
+                            <a href="PowerBI_Project.pbix" download class="btn btn-primary btn-small"
+                               style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 0.8rem; padding: 6px 8px; background: linear-gradient(90deg,#f3a300,#d97706); border-color: #d97706;">
+                                <i class="fas fa-download"></i> Download .pbix
+                            </a>
+                        </div>
+
+                        <div class="asset-item">
+                            <div class="asset-item-name"><i class="fas fa-file-excel" style="color: #16a34a;"></i> Source Dataset (.xlsx) — ~100 KB</div>
+                            <a href="Power BI - Final Project.xlsx" download class="btn btn-secondary btn-small"
+                               style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 0.8rem; padding: 6px 8px; background: #eefdf4; border: 1px solid #bbf7d0; color: #16a34a;">
+                                <i class="fas fa-file-excel" style="color: #16a34a;"></i> Download .xlsx
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- ── Main Content ── -->
+            <main class="showcase-content">
+
+                <!-- Section 1: Overview -->
+                <section class="content-section" id="overview">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-column"></i> Project Overview</h2>
+                        <div class="section-badge solution" style="background: #fef3c7; color: #92400e;">Power BI</div>
+                    </div>
+                    <p>
+                        This dashboard is based on the popular **Alex The Analyst Power BI Guided Project**. It processes real survey data from <strong>630 data professionals</strong> worldwide to map out career tracks, average salaries, geographical spread, technical tool preferences, and industry satisfaction metrics.
+                    </p>
+
+                    <!-- Dashboard Preview Image -->
+                    <div class="dashboard-preview">
+                        <div class="preview-topbar">
+                            <span><i class="fas fa-chart-column"></i> Dashboard Preview — Data Professional Survey Breakdown</span>
+                            <span style="font-size: 0.8rem; opacity: 0.85;">
+                                <i class="fas fa-info-circle"></i> Open .pbix in Power BI Desktop to interact
+                            </span>
+                        </div>
+                        <img
+                            src="../../projects/thumnail_img/powerbi-dashboard.png"
+                            alt="Data Professional Survey Breakdown Dashboard Preview"
+                            class="preview-img"
+                        />
+                    </div>
+
+                    <!-- KPI Cards Row -->
+                    <div class="kpi-row">
+                        <div class="kpi-card">
+                            <div class="kpi-label">COUNT OF SURVEY TAKERS</div>
+                            <div class="kpi-value">630</div>
+                            <div class="kpi-sub">Total global respondents</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">AVERAGE AGE OF SURVEY TAKER</div>
+                            <div class="kpi-value">29.87</div>
+                            <div class="kpi-sub">Years of age</div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <strong><i class="fas fa-lightbulb"></i> Core Goal:</strong>
+                        Standardize unstructured survey columns (especially multi-choice programming responses and salary range groupings) to compile a cohesive, executive-friendly overview of the modern data profession.
+                    </div>
+                </section>
+
+                <!-- Section 2: Data Pipeline -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-database"></i> 1. Power Query ETL & Data Cleansing</h2>
+                        <div class="section-badge problem" style="background: #fef3c7; color: #92400e;">Phase 1</div>
+                    </div>
+                    <p>
+                        Survey data is inherently messy with customized, user-typed values. The primary ETL actions in <strong>Power Query</strong> included:
+                    </p>
+                    <ul>
+                        <li><strong>Salary Parsing & Standardization:</strong> Split text salary ranges (e.g. <code>$100k - $120k</code>), parsed the min and max numbers, and calculated a single numeric **Average Salary** column for aggregation.</li>
+                        <li><strong>Delimited Column Splitting:</strong> Extracted the primary languages from multi-choice responses to accurately count favorite technologies.</li>
+                        <li><strong>Categorical Normalization:</strong> Consolidated fragmented Job Title fields (e.g. grouping various custom inputs under standard classes like <em>Data Analyst</em>, <em>Data Scientist</em>, <em>Data Engineer</em>, or <em>Database Developer</em>).</li>
+                        <li><strong>Filtering & Trimming:</strong> Stripped white spaces and cleaned location inputs (e.g. mapping regional variations into consolidated Country buckets).</li>
+                    </ul>
+
+                    <div class="sheet-card">
+                        <span class="tab-tag"><i class="fas fa-table"></i> Raw Survey Results</span>
+                        <span class="tab-tag"><i class="fas fa-scissors"></i> Column Splitter</span>
+                        <span class="tab-tag"><i class="fas fa-calculator"></i> Average Salary Parser</span>
+                    </div>
+                </section>
+
+                <!-- Section 3: Visual Elements -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-desktop"></i> 2. Dashboard Visualizations & UI Architecture</h2>
+                        <div class="section-badge solution" style="background: #fef3c7; color: #92400e;">Phase 2</div>
+                    </div>
+                    <p>
+                        The report uses clean, specialized chart types to present survey responses dynamically:
+                    </p>
+                    <ul>
+                        <li><strong>Treemap (Country By Survey Takers):</strong> Highlights geographical density where the US, India, United Kingdom, and Canada form the primary user bases.</li>
+                        <li><strong>Horizontal Bar Chart (Average Salary by Job Title):</strong> Ranks data job titles based on average salaries (revealing Data Scientists and Data Engineers at the top, followed by Data Architects and Analysts).</li>
+                        <li><strong>Donut Chart (Difficult to Break Into Data):</strong> Breaks down respondent perspectives on career transition difficulty (with <em>Neither easy nor difficult</em> and <em>Difficult</em> as majority answers).</li>
+                        <li><strong>Gauge Charts (Happiness Metrics):</strong> Measures satisfaction levels from 0 to 10:
+                            <br>&bull; **Happiness with Work/Life Balance:** Average score of <strong>5.74 / 10</strong>.
+                            <br>&bull; **Happiness with Salary:** Average score of <strong>4.27 / 10</strong>.
+                        </li>
+                        <li><strong>Column Chart (Favorite Programming Language):</strong> Tracks developer tool preferences, showing **Python** as the clear favorite, followed by R, SQL, and others.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 4: Key Insights -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-brain"></i> 3. Key Findings</h2>
+                    </div>
+                    <ul>
+                        <li><strong>Python Dominance:</strong> Python stands out as the most popular programming language chosen by data professionals, validating its central role in modern analytics pipelines.</li>
+                        <li><strong>Salary-Satisfaction Disconnect:</strong> While work/life balance sits at a moderate 5.74 out of 10, salary satisfaction drops significantly lower to 4.27, representing a key pain point in the industry.</li>
+                        <li><strong>Geographic Hubs:</strong> The US and India represent the largest clusters of survey takers, forming the majority of the active online learning and professional communities.</li>
+                    </ul>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Nguyễn Nhật Hải | Power BI Showcase Portfolio</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -86,6 +86,14 @@ const PORTFOLIO_DATA = {
             image: "projects/thumnail_img/tableau-showcase.png",
             tags: ["Tableau Public", "Geographic Mapping", "Dual-Axis Chart", "BI Dashboard"],
             keywords: "tableau dashboard airbnb video game sales charts visualization workbook public embed"
+        },
+        {
+            title: "Power BI — Data Professional Survey Breakdown",
+            link: "projects/PoweBI_Project/index.html",
+            description: "An interactive Power BI dashboard analyzing global survey data from 630 data professionals. Features data cleaning in Power Query, salary calculations, programming language rankings, and industry happiness gauges.",
+            image: "projects/thumnail_img/powerbi-dashboard.png",
+            tags: ["Power BI", "Power Query", "Data Cleansing", "Treemap"],
+            keywords: "power bi dashboard power query data professional survey breakdown alex the analyst salary happiness gauges programming language"
         }
     ],
 

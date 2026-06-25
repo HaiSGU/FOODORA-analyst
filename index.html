@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +8,9 @@
     <!-- Modern FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- HOME PAGE STYLES -->
-    <link rel="stylesheet" href="css/home.css?v=3.5">
+    <link rel="stylesheet" href="css/home.css?v=3.6">
 </head>
+
 <body>
     <!-- Dynamic Background Orbs -->
     <div class="bg-orbs">
@@ -37,13 +39,13 @@
                     <div class="hero-badge">
                         <i class="fas fa-circle-check"></i> Available for opportunities
                     </div>
-                    
+
                     <h1 class="hero-title">
                         Hi, I'm <span class="text-gradient" id="profile-name"></span>
                     </h1>
-                    
+
                     <p class="hero-subtitle" id="profile-tagline"></p>
-                    
+
                     <div class="tags-container" style="margin-top: 1rem;">
                         <span class="tag"><i class="fas fa-language"></i> EN / VN</span>
                         <span class="tag"><i class="fas fa-bullseye"></i> Focus: Requirements • Process • UAT</span>
@@ -53,7 +55,8 @@
                         <a href="#contact" class="btn btn-primary" onclick="activateTab('contact')">
                             Let's Talk <i class="fas fa-arrow-right"></i>
                         </a>
-                        <a id="profile-github" href="#" target="_blank" class="btn btn-outline" style="border-color: var(--accent-1); color: var(--accent-1); background: rgba(37, 99, 235, 0.02);">
+                        <a id="profile-github" href="#" target="_blank" class="btn btn-outline"
+                            style="border-color: var(--accent-1); color: var(--accent-1); background: rgba(37, 99, 235, 0.02);">
                             <i class="fab fa-github"></i> GitHub
                         </a>
                     </div>
@@ -61,13 +64,16 @@
 
                 <!-- Right Side Card -->
                 <div class="glass-card hero-stats-card">
-                    <h3 style="margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.35rem;">
+                    <h3
+                        style="margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.35rem;">
                         <i class="fas fa-toolbox text-gradient"></i> Core Expertise
                     </h3>
-                    
+
                     <!-- Category 1: BA Methodologies -->
-                    <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 700; display: flex; align-items: center; gap: 6px;">
-                        <i class="fas fa-project-diagram" style="color: var(--accent-1); font-size: 0.75rem;"></i> BA Methodologies &amp; Scope
+                    <h4
+                        style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                        <i class="fas fa-project-diagram" style="color: var(--accent-1); font-size: 0.75rem;"></i> BA
+                        Methodologies &amp; Scope
                     </h4>
                     <div class="tags-container" style="margin-bottom: 1.25rem;">
                         <span class="tag tag-bpmn"><i class="fas fa-diagram-project"></i> BPMN / UML</span>
@@ -76,22 +82,28 @@
                         <span class="tag tag-decision"><i class="fas fa-table"></i> Decision Tables</span>
                         <span class="tag tag-mvp"><i class="fas fa-compress"></i> MVP Scoping &amp; PRD</span>
                     </div>
-                    
+
                     <!-- Category 2: Data Analytics & Tech -->
-                    <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 700; display: flex; align-items: center; gap: 6px;">
-                        <i class="fas fa-chart-line" style="color: var(--accent-1); font-size: 0.75rem;"></i> Data Analytics &amp; Tech
+                    <h4
+                        style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                        <i class="fas fa-chart-line" style="color: var(--accent-1); font-size: 0.75rem;"></i> Data
+                        Analytics &amp; Tech
                     </h4>
                     <div class="tags-container" style="margin-bottom: 1.25rem;">
                         <span class="tag tag-sql"><i class="fas fa-database"></i> SQL / T-SQL</span>
-                        <span class="tag tag-tableau" style="background: rgba(31, 119, 180, 0.08); border: 1px solid rgba(31, 119, 180, 0.15); color: #1f77b4; font-weight: 700;"><i class="fas fa-chart-pie"></i> Tableau BI</span>
+                        <span class="tag tag-tableau"
+                            style="background: rgba(31, 119, 180, 0.08); border: 1px solid rgba(31, 119, 180, 0.15); color: #1f77b4; font-weight: 700;"><i
+                                class="fas fa-chart-pie"></i> Tableau BI</span>
                         <span class="tag tag-python"><i class="fab fa-python"></i> Python (Pandas/Plotly)</span>
                         <span class="tag tag-excel"><i class="fas fa-file-excel"></i> Advanced Excel</span>
                         <span class="tag tag-ab"><i class="fas fa-flask"></i> A/B Testing &amp; EDA</span>
                     </div>
 
                     <!-- Category 3: Tools & Systems -->
-                    <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 700; display: flex; align-items: center; gap: 6px;">
-                        <i class="fas fa-server" style="color: var(--accent-1); font-size: 0.75rem;"></i> Systems &amp; Platforms
+                    <h4
+                        style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                        <i class="fas fa-server" style="color: var(--accent-1); font-size: 0.75rem;"></i> Systems &amp;
+                        Platforms
                     </h4>
                     <div class="tags-container" style="margin-bottom: 1.5rem;">
                         <span class="tag tag-jira"><i class="fab fa-jira"></i> Jira / Confluence</span>
@@ -100,8 +112,10 @@
                         <span class="tag tag-ai"><i class="fas fa-brain"></i> Enterprise GenAI</span>
                     </div>
 
-                    <p class="hero-subtitle" style="font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); margin-bottom: 0;">
-                        My objective is to land a BA role where I can contribute to discovery, requirements, and delivery alignment, building credibility through clear documentation and testable criteria.
+                    <p class="hero-subtitle"
+                        style="font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); margin-bottom: 0;">
+                        My objective is to land a BA role where I can contribute to discovery, requirements, and
+                        delivery alignment, building credibility through clear documentation and testable criteria.
                     </p>
                 </div>
             </div>
@@ -130,7 +144,7 @@
                         <i class="fas fa-envelope"></i> Contact
                     </button>
                 </div>
-                
+
                 <div class="search-box">
                     <i class="fas fa-search"></i>
                     <input type="text" id="searchInput" placeholder="Search portfolio..." onkeyup="filterItems()">
@@ -143,7 +157,8 @@
             <div style="margin-bottom: 2rem;">
                 <h2>Case Studies</h2>
                 <p class="hero-subtitle" style="font-size: 1rem; max-width: 800px;">
-                    Explore real-world projects demonstrating end-to-end BA workflows: from discovery and process modeling to requirement documentation and UAT tracking.
+                    Explore real-world projects demonstrating end-to-end BA workflows: from discovery and process
+                    modeling to requirement documentation and UAT tracking.
                 </p>
             </div>
             <!-- DYNAMIC CONTENT GOES HERE -->
@@ -155,7 +170,8 @@
             <div style="margin-bottom: 2rem;">
                 <h2>AI Research &amp; Architectures</h2>
                 <p class="hero-subtitle" style="font-size: 1rem; max-width: 800px;">
-                    Technical research, architectural deep dives, and business analyst analyses on cutting-edge enterprise AI systems and stateful agent gateways.
+                    Technical research, architectural deep dives, and business analyst analyses on cutting-edge
+                    enterprise AI systems and stateful agent gateways.
                 </p>
             </div>
             <!-- DYNAMIC CONTENT GOES HERE -->
@@ -169,7 +185,8 @@
             <div style="margin-bottom: 2rem;">
                 <h2>Learn</h2>
                 <p class="hero-subtitle" style="font-size: 1rem;">
-                    A curated collection of resources, standard templates, and core concepts for anyone looking to learn Business Analysis.
+                    A curated collection of resources, standard templates, and core concepts for anyone looking to learn
+                    Business Analysis.
                 </p>
             </div>
 
@@ -177,7 +194,8 @@
             <!-- DYNAMIC CONTENT -->
             <div id="learn-concepts-container" class="list-grid filterable-container"></div>
 
-            <h3 style="margin-top: 3rem; margin-bottom: 1.5rem; color: var(--accent-2);">Recommended Bootcamps &amp; Courses</h3>
+            <h3 style="margin-top: 3rem; margin-bottom: 1.5rem; color: var(--accent-2);">Recommended Bootcamps &amp;
+                Courses</h3>
             <!-- DYNAMIC CONTENT -->
             <div id="learn-templates-container" class="list-grid filterable-container"></div>
         </main>
@@ -197,14 +215,16 @@
         <!-- Section: Contact -->
         <main id="contact" class="section">
             <div class="glass-card" style="text-align: center; max-width: 600px; margin: 0 auto; padding: 4rem 2rem;">
-                <div style="width: 80px; height: 80px; background: var(--accent-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem;">
+                <div
+                    style="width: 80px; height: 80px; background: var(--accent-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem;">
                     <i class="fas fa-envelope-open-text" style="color: white;"></i>
                 </div>
                 <h2 style="border-bottom: none; margin-bottom: 1rem;">Let's Work Together</h2>
                 <p class="hero-subtitle" style="font-size: 1.1rem; margin-bottom: 2rem;">
-                    I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                    I'm currently looking for new opportunities. Whether you have a question or just want to say hi,
+                    I'll try my best to get back to you!
                 </p>
-                
+
                 <div class="social-links" style="margin-bottom: 2rem;">
                     <a id="contact-linkedin" href="#" target="_blank" class="social-link" title="LinkedIn">
                         <i class="fab fa-linkedin-in"></i>
@@ -217,7 +237,8 @@
                     </a>
                 </div>
 
-                <a id="contact-btn" href="#" target="_blank" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                <a id="contact-btn" href="#" target="_blank" class="btn btn-primary"
+                    style="font-size: 1.1rem; padding: 1rem 2rem;">
                     Message me on LinkedIn <i class="fas fa-paper-plane"></i>
                 </a>
             </div>
@@ -247,7 +268,7 @@
             document.getElementById('profile-name').textContent = PORTFOLIO_DATA.profile.name;
             document.getElementById('profile-tagline').textContent = PORTFOLIO_DATA.profile.tagline;
             document.getElementById('footer-name').textContent = PORTFOLIO_DATA.profile.name;
-            
+
             // Set Links
             document.getElementById('profile-github').href = PORTFOLIO_DATA.profile.github;
             document.getElementById('contact-github').href = PORTFOLIO_DATA.profile.github;
@@ -258,8 +279,8 @@
             // Render Case Studies (staggered delay added)
             const caseStudiesHtml = PORTFOLIO_DATA.caseStudies.map((item, i) => `
                 <article class="glass-card project-card filter-item" data-keywords="${item.keywords}" style="cursor: pointer; animation-delay: ${i * 0.08}s;" onclick="window.location.href='${item.link}'">
-                    <div style="position: relative; overflow: hidden; height: 220px;">
-                        <img src="${item.image}" alt="${item.title}" class="project-image" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div style="position: relative; overflow: hidden; border-radius: 12px 12px 0 0; height: 220px;">
+                        <img src="${item.image}" alt="${item.title}" style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">
@@ -358,15 +379,15 @@
                     const yc = rect.height / 2;
                     const dx = x - xc;
                     const dy = y - yc;
-                    
+
                     // 3D rotation ratios (max 6 degrees for smooth realistic feel)
                     const rx = -(dy / yc) * 6;
                     const ry = (dx / xc) * 6;
-                    
+
                     card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px) scale(1.015)`;
                     card.style.boxShadow = `0 20px 40px -10px rgba(37, 99, 235, 0.2)`;
                 });
-                
+
                 card.addEventListener('mouseleave', () => {
                     card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)';
                     card.style.boxShadow = '';
@@ -397,7 +418,7 @@
             const query = document.getElementById('searchInput').value.toLowerCase();
             const activeSection = document.querySelector('.section.active');
             const items = activeSection.querySelectorAll('.filter-item');
-            
+
             items.forEach(item => {
                 const textContent = item.innerText.toLowerCase();
                 const keywords = item.getAttribute('data-keywords') ? item.getAttribute('data-keywords').toLowerCase() : '';
@@ -410,4 +431,5 @@
         }
     </script>
 </body>
+
 </html>
